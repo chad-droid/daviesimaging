@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
  * Serves an open (no password) meeting presentation whose files live in Vercel Blob,
  * not this public repo. `base` is the Blob prefix the upload script prints. index.html
  * gets a <base> tag so its relative paths (photos, fonts, data.js) load from Blob and
- * the address bar keeps the clean route. Used by /khov-partnership-2027 and
+ * the address bar keeps the clean route. Used by /khov-partnership-2027, /tollbrothers-carolinas-2027 and
  * /modelmatchdemo2027. noindex; keep these out of the sitemap, nav and llms.txt.
  */
 const headers = {
