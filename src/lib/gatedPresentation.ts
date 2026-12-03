@@ -154,5 +154,5 @@ ${error ? `<p class="error">That password did not work. Try again.</p>` : ""}
     });
   }
 
-  return { GET, POST, dataGET };
+  return { GET, POST, dataGET, isSignedIn };
 }
