@@ -40,7 +40,8 @@ for (const f of ["build/client/index.html", "build/client/data.js", "build/dig/i
 // Last line of defense: Sarah's files must not carry the presenter build
 const clientData = await readFile(path.join(root, "build/client/data.js"), "utf8");
 const clientPage = await readFile(path.join(root, "build/client/index.html"), "utf8");
-if (/"notes"\s*:|"panel"\s*:|CONFIRM|<input|contenteditable/.test(clientData + clientPage)) {
+// Sarah can change numbers now (inputs are allowed); notes, the panel and the copy button are not
+if (/"notes"\s*:|"panel"\s*:|CONFIRM|contenteditable|Copy numbers/.test(clientData + clientPage)) {
   console.error("build/client contains presenter content. Rebuild with node build.mjs and do not upload.");
   process.exit(1);
 }

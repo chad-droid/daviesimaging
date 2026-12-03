@@ -446,6 +446,7 @@ Two separate systems for admin editing:
 - Public on purpose: the GET handlers the live site reads (`site-content`, `site-assets`, `gallery`, `gallery/batch`, `gallery/curate`, `media/metadata`, `event-gallery`) and `POST /api/contact`.
 - `POST /api/subscribe` (newsletter signup, 16 Nov 2026) is also public, and is guarded by the invisible captcha instead: Vercel BotID (`checkBotId()` in the route, the route listed in `initBotId` in `src/instrumentation-client.ts`, `withBotId` in `next.config.ts`), plus a honeypot and a timing check. The footer form and `EmailCaptureModal` post to it through `src/lib/useSubscribe.ts`. They no longer post to Mailchimp's `list-manage.com` URL; do not put that URL back in a form. A route that calls `checkBotId()` must be listed in `initBotId` or real visitors get blocked.
 - Any new route under `src/app/api` that is not one of those public reads must use `requireAdmin`.
+- `POST /dreamfinders-2027/log` (3 Dec 2026) is gated by the presentation's sign-in cookie instead of `requireAdmin`: it records what Sarah does in her version of the Dream Finders deck (slide views, numbers changed, Excel downloads) in the `dreamfinders_2027_activity` table. Its `GET` is admin only (`x-admin-key`, `?format=csv`).
 
 **Slot ID naming convention:**
 - Hero text: `{section}-{page}-hero` (e.g. `services-premium-hero`)
