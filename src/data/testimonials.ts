@@ -39,11 +39,11 @@ export interface Testimonial {
 const PEOPLE = {
   alexandra: { name: "Alexandra Cormack", title: "Marketing Manager", company: "Coventry Homes" },
   jordan: { name: "Jordan Brown", title: "Director of Sales and Marketing", company: "Graham Hart Home Builder" },
-  kim: { name: "Kim Swan", title: "VP of Operational Marketing and Creative", company: "Perry Homes" },
+  kim: { name: "Kim Swanner", title: "VP of Operational Creative", company: "Perry Homes" },
   angela: { name: "Angela Kesling", title: "Marketing Manager", company: "Bloomfield Homes" },
   bradley: { name: "Bradley Davis", title: "Marketing Director", company: "Woodbridge Pacific Group" },
-  carrie: { name: "Carrie Davis", company: "Ladera Living" },
-  linnea: { name: "Linnea Chapman", title: "Corporate VP of Marketing", company: "TrueMark Homes" },
+  carrie: { name: "Carrie Davis", title: "Director", company: "Ladera Living" },
+  linnea: { name: "Linnea Chapman", title: "Corporate VP of Marketing", company: "Trumark Homes" },
   sarah: { name: "Sarah Shay", title: "Marketing Director", company: "Dream Finders Homes" },
   jaime: { name: "Jaime Godwin", title: "Director of Marketing Communications", company: "Kolter Homes" },
 } as const;
@@ -246,6 +246,85 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "And I know some people will say, hey, don't we build this model? Don't we already have pictures of it? But if all of your pictures look the same, it doesn't intrigue a buyer.",
     topics: ["premium", "cost"],
+    approved: true,
+  },
+  // Short cuts used on the testimonial landing pages (src/data/landingPages.ts).
+  // Each is a contiguous excerpt of a cleared quote in
+  // "01 Strategy/Testimonial Quotes.md" (Chad, Dec 2026).
+  {
+    id: "jaime-absorption",
+    ...PEOPLE.jaime,
+    quote:
+      "Since that time, we've seen a lift in the absorption rate, with how fast we're selling, how much faster we're selling.",
+    topics: ["spec-plus", "listing"],
+    approved: true,
+  },
+  {
+    id: "kim-three-vendors",
+    ...PEOPLE.kim,
+    quote: "In the past, we have had three different vendors. We've had to manage that process.",
+    topics: ["partnership", "switching"],
+    approved: true,
+  },
+  {
+    id: "linnea-quick",
+    ...PEOPLE.linnea,
+    quote:
+      "I'm always amazed with how quick you guys are able to get to markets that we need photography done in. And your turnaround is very, very quick.",
+    topics: ["markets"],
+    approved: true,
+  },
+  {
+    id: "linnea-portal",
+    ...PEOPLE.linnea,
+    quote:
+      "The portal, just in terms of scheduling, makes it very easy. There's no back and forth, which allows us to move a lot faster.",
+    topics: ["digdesk"],
+    approved: true,
+  },
+  {
+    id: "carrie-when-videos",
+    ...PEOPLE.carrie,
+    quote:
+      "If we have a house that doesn't have it yet, they're like, when are we going to get the video? When do the videos come?",
+    topics: ["video"],
+    approved: true,
+  },
+  {
+    id: "jordan-delivered",
+    ...PEOPLE.jordan,
+    quote:
+      "The digital assets get delivered when they say they're going to get delivered. We can use them really easily.",
+    topics: ["spec-plus", "partnership"],
+    approved: true,
+  },
+  {
+    id: "sarah-standards",
+    ...PEOPLE.sarah,
+    quote:
+      "Working with DIG has allowed us to create a set of standards that they work to meet and constantly improve.",
+    topics: ["premium", "partnership"],
+    approved: true,
+  },
+  {
+    id: "angela-salespeople",
+    ...PEOPLE.angela,
+    quote: "Our salespeople have definitely noticed the improvement whenever we get a model done.",
+    topics: ["premium"],
+    approved: true,
+  },
+  {
+    id: "angela-one-touch",
+    ...PEOPLE.angela,
+    quote: "First of all, you make it so easy. It's basically one touch, and the process is fantastic.",
+    topics: ["digdesk", "partnership"],
+    approved: true,
+  },
+  {
+    id: "bradley-portal-short",
+    ...PEOPLE.bradley,
+    quote: "The process of ordering the photography could not be easier. The online portal is amazing.",
+    topics: ["digdesk"],
     approved: true,
   },
 ];

@@ -9,6 +9,7 @@ import { DarkSection } from "@/components/DarkSection";
 import { track } from "@vercel/analytics";
 import posthog from "posthog-js";
 import { useSpamGuard } from "@/components/SpamGuard";
+import { readUtm, trackCampaignEvent } from "@/lib/campaign";
 
 /** Same calendar the podcast page books on. */
 const CALENDLY_URL = "https://calendly.com/chaddavies/dig-disco-with-chad";
@@ -324,6 +325,8 @@ function ContactContent() {
                       company: fd.get("company"),
                       message: fd.get("message"),
                       intent: selectedOpt.title,
+                      // Campaign tags carried from an email landing page.
+                      utm: readUtm(),
                       ...getSpamFields(fd),
                     }),
                   });
@@ -332,6 +335,7 @@ function ContactContent() {
                   posthog.capture("contact_form_submitted", {
                     contact_intent: selectedOpt.id,
                   });
+                  if (selectedOpt.id === "demo") trackCampaignEvent("demo_request_submit");
                   setSubmitted(true);
                 } catch {
                   setError("Something went wrong. Please try again or email us directly at info@daviesimaging.com.");

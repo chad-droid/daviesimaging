@@ -140,7 +140,7 @@ export default function DigDeskPage() {
                 </p>
                 <div className="mt-8">
                   <Link
-                    href="/get-started"
+                    href="/contact?intent=demo"
                     className="rounded-full border border-border-light px-5 py-2 text-sm font-medium text-text-body transition-colors hover:border-accent hover:text-accent"
                   >
                     Schedule a demo to see it live

@@ -23,6 +23,16 @@ export async function POST(req: NextRequest) {
   }
 
   const name = [firstName, lastName].filter(Boolean).join(" ");
+
+  // Campaign tags from an email landing page, e.g. "testimonials-exec". Only
+  // the four known keys, and only plain tag characters, are kept.
+  const campaign = ["utm_source", "utm_medium", "utm_campaign", "utm_content"]
+    .map((k) => {
+      const v = body.utm?.[k];
+      return typeof v === "string" && /^[\w.\-+ ]{1,100}$/.test(v.trim()) ? `${k.slice(4)}: ${v.trim()}` : null;
+    })
+    .filter(Boolean)
+    .join(", ");
   const results: Record<string, string> = {};
 
   // 1. Slack notification
@@ -47,6 +57,14 @@ export async function POST(req: NextRequest) {
                 { type: "mrkdwn", text: `*Intent:*\n${intent || "Not specified"}` },
               ],
             },
+            ...(campaign
+              ? [
+                  {
+                    type: "context",
+                    elements: [{ type: "mrkdwn", text: `*Campaign:* ${campaign}` }],
+                  },
+                ]
+              : []),
             ...(message
               ? [
                   {
@@ -86,6 +104,7 @@ export async function POST(req: NextRequest) {
               <tr><td style="padding:8px 0;font-weight:bold">Email</td><td><a href="mailto:${email}">${email}</a></td></tr>
               <tr><td style="padding:8px 0;font-weight:bold">Company</td><td>${company || "Not provided"}</td></tr>
               <tr><td style="padding:8px 0;font-weight:bold">Intent</td><td>${intent || "Not specified"}</td></tr>
+              ${campaign ? `<tr><td style="padding:8px 0;font-weight:bold">Campaign</td><td>${campaign}</td></tr>` : ""}
               <tr><td style="padding:8px 0;font-weight:bold;vertical-align:top">Message</td><td>${message?.replace(/\n/g, "<br>") || "Not provided"}</td></tr>
             </table>
           `,
