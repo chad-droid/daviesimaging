@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { DarkSectionBg } from "@/components/DarkSectionBg";
 import { Nav } from "@/components/Nav";
+import MMSlider from "@/components/lp/MMSlider";
 import {
   LINE_TAGLINES,
   SHOWCASE_MODULES,
@@ -18,6 +19,7 @@ import {
   CINEFLOW_FILMS,
   DIGDESK_SHOT,
   LISTING_STILLS,
+  MODELMATCH_PAIRS,
   MOMENTS_STILLS,
   PLANMATCH_BUILDERS,
   PREMIUM_SETS,
@@ -35,6 +37,9 @@ import {
  * Brand rules applied: ink + paper + one violet; builder logos keep their own
  * colors and sit on a white tile (or an ink tile when the admin picks a
  * reversed logo); staged images are labeled as virtual staging.
+ *
+ * Swipe navigation ignores touches that start inside [data-noswipe] (the
+ * ModelMatch slider), so dragging the slider does not change slides.
  */
 
 export type ShowcaseClient = {
@@ -131,7 +136,8 @@ export function ShowcaseDeck({ client }: { client: ShowcaseClient }) {
   useEffect(() => {
     let x: number | null = null;
     function onStart(e: TouchEvent) {
-      x = e.changedTouches[0].clientX;
+      const t = e.target as HTMLElement | null;
+      x = t?.closest("[data-noswipe]") ? null : e.changedTouches[0].clientX;
     }
     function onEnd(e: TouchEvent) {
       if (x === null) return;
@@ -620,7 +626,7 @@ function CoverSlide({ client }: SlideCtx) {
   );
 }
 
-const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const LINEUP_COLS: Record<number, string> = {
   2: "lg:grid-cols-2",
   3: "lg:grid-cols-3",
@@ -628,6 +634,7 @@ const LINEUP_COLS: Record<number, string> = {
   5: "lg:grid-cols-5",
   6: "lg:grid-cols-3 xl:grid-cols-6",
   7: "lg:grid-cols-4 xl:grid-cols-7",
+  8: "lg:grid-cols-4",
 };
 
 function LineupSlide({ go, modules }: SlideCtx) {
@@ -787,8 +794,9 @@ function PremiumSlide({ openLightbox, n, of, mod }: SlideCtx) {
               <Tabs items={PREMIUM_SETS.map((x) => x.label)} value={i} onChange={setI} />
             </div>
           )}
+          {set.note && <p className="mt-4 max-w-[42ch] text-sm text-text-muted">{set.note}</p>}
         </div>
-        <StillGrid stills={set.stills} onOpen={(k) => openLightbox(set.stills, k)} />
+        <StillGrid stills={set.stills} cols={4} onOpen={(k) => openLightbox(set.stills, k)} />
       </div>
     </Shell>
   );
@@ -817,6 +825,30 @@ function ListingSlide({ openLightbox, n, of, mod }: SlideCtx) {
           your website, email and paid channels.
         </ProductHead>
         <StillGrid stills={LISTING_STILLS} onOpen={(k) => openLightbox(LISTING_STILLS, k)} />
+      </div>
+    </Shell>
+  );
+}
+
+function ModelMatchSlide({ n, of, mod }: SlideCtx) {
+  const [i, setI] = useState(0);
+  const p = MODELMATCH_PAIRS[i];
+  return (
+    <Shell wide>
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div>
+          <ProductHead n={n} of={of} mod={mod} name="ModelMatch" sub="Virtual staging that matches your model homes.">
+            Your model home merchandising becomes furniture and accessory galleries you can reuse across your vacant
+            inventory. Order it on its own, or bundled in Spec+.
+          </ProductHead>
+          <div className="mt-8">
+            <Tabs items={MODELMATCH_PAIRS.map((x) => x.label)} value={i} onChange={setI} />
+          </div>
+          <p className="mt-4 max-w-[42ch] text-sm text-text-muted">{p.credit}</p>
+        </div>
+        <div data-noswipe>
+          <MMSlider key={p.after} before={p.before} after={p.after} label="Virtually staged" />
+        </div>
       </div>
     </Shell>
   );
@@ -918,6 +950,7 @@ const MODULE_SLIDES: Record<ModuleKey, SlideDef> = {
   cineflow: { key: "cineflow", dark: true, render: (c) => <CineFlowSlide {...c} /> },
   actflow: { key: "actflow", dark: true, render: (c) => <ActFlowSlide {...c} /> },
   listing: { key: "listing", dark: false, render: (c) => <ListingSlide {...c} /> },
+  modelmatch: { key: "modelmatch", dark: false, render: (c) => <ModelMatchSlide {...c} /> },
   specplus: { key: "specplus", dark: true, render: (c) => <SpecPlusSlide {...c} /> },
   planmatch: { key: "planmatch", dark: false, render: (c) => <PlanMatchSlide {...c} /> },
 };

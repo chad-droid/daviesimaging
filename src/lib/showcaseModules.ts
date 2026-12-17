@@ -17,6 +17,7 @@ export type ModuleKey =
   | "premium"
   | "moments"
   | "listing"
+  | "modelmatch"
   | "specplus";
 
 export type Stage = "Lead" | "Launch" | "List";
@@ -67,7 +68,7 @@ export const SHOWCASE_MODULES: ShowcaseModule[] = [
     line: "Production",
     blurb: "Model homes, amenities and lifestyle.",
     href: "/services/premium",
-    available: false,
+    available: true,
   },
   {
     key: "moments",
@@ -85,6 +86,15 @@ export const SHOWCASE_MODULES: ShowcaseModule[] = [
     line: "Production",
     blurb: "HDR spec home photos, MLS-ready.",
     href: "/services/listing",
+    available: true,
+  },
+  {
+    key: "modelmatch",
+    name: "ModelMatch",
+    stages: ["List"],
+    line: "Match",
+    blurb: "Staging built from your own model homes.",
+    href: "/services/virtual-staging",
     available: true,
   },
   {
