@@ -8,7 +8,7 @@ import MMSlider from "@/components/lp/MMSlider";
 import {
   LINE_TAGLINES,
   SHOWCASE_MODULES,
-  STAGE_TAGLINES,
+  STAGE_LINES,
   type Line,
   type ModuleKey,
   type Stage,
@@ -636,6 +636,7 @@ const LINEUP_COLS: Record<number, string> = {
   7: "lg:grid-cols-4 xl:grid-cols-7",
   8: "lg:grid-cols-4",
 };
+const STAGE_COLS: Record<number, string> = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" };
 
 function LineupSlide({ go, modules }: SlideCtx) {
   const lines = (["Production", "Flow", "Match"] as Line[]).filter((l) => modules.some((m) => m.line === l));
@@ -643,20 +644,32 @@ function LineupSlide({ go, modules }: SlideCtx) {
   return (
     <Shell wide>
       <Kicker>The lineup</Kicker>
-      <h2 className="max-w-[20ch] font-heading text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium leading-[1.05] tracking-tight text-text-dark">
-        One shoot. <strong className="font-semibold">Multiple outcomes.</strong>
+      {/* The site's own framing (homepage hero eyebrow), cut to the stages this deck covers. */}
+      <h2 className="max-w-[24ch] font-heading text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium leading-[1.05] tracking-tight text-text-dark">
+        {stages.length > 1 ? (
+          <>
+            From {stages.slice(0, -1).map((st) => st.toLowerCase()).join(" to ")} to{" "}
+            <strong className="font-semibold">{stages[stages.length - 1].toLowerCase()}</strong>.
+          </>
+        ) : (
+          <>
+            Built for <strong className="font-semibold">{stages[0]}</strong>.
+          </>
+        )}
       </h2>
-      <p className="mt-4 max-w-[62ch] text-text-muted">
-        {COUNT_WORDS[modules.length] ?? modules.length} services, in the order you need them.{" "}
-        {stages.map((st, k) => (
-          <span key={st}>
-            <strong className="font-semibold text-text-dark">{st}</strong>: {STAGE_TAGLINES[st].toLowerCase()}
-            {k < stages.length - 1 ? ". " : ". "}
-          </span>
-        ))}
-        Every one of them orders in digDesk.
+      <p className="mt-4 max-w-[72ch] text-text-muted">
+        {COUNT_WORDS[modules.length] ?? modules.length} services, in the order you need them. Order, track, revise, and
+        pay for every one of them in digDesk.
       </p>
-      <div className={`mt-10 grid gap-3 sm:grid-cols-2 ${LINEUP_COLS[modules.length] ?? "lg:grid-cols-3"}`}>
+      <div className={`mt-6 grid max-w-6xl gap-x-8 gap-y-3 text-sm leading-relaxed text-text-body ${STAGE_COLS[stages.length] ?? ""}`}>
+        {stages.map((st) => (
+          <p key={st} className="border-l-2 border-accent pl-3">
+            <strong className="block font-semibold text-text-dark">{st}</strong>
+            {STAGE_LINES[st]}
+          </p>
+        ))}
+      </div>
+      <div className={`mt-8 grid gap-3 sm:grid-cols-2 ${LINEUP_COLS[modules.length] ?? "lg:grid-cols-3"}`}>
         {modules.map((p, i) => (
           <button
             key={p.key}
@@ -680,7 +693,7 @@ function LineupSlide({ go, modules }: SlideCtx) {
         {lines.map((l) => (
           <span key={l}>
             <strong className="mr-2 text-text-dark">{l}</strong>
-            {LINE_TAGLINES[l].toLowerCase()}
+            {LINE_TAGLINES[l].charAt(0).toLowerCase() + LINE_TAGLINES[l].slice(1)}
           </span>
         ))}
       </div>
