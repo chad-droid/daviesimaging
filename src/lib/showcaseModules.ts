@@ -131,12 +131,18 @@ export function resolveModules(stored: ModuleKey[] | null): ShowcaseModule[] {
   return SHOWCASE_MODULES.filter((m) => m.available && keys.has(m.key));
 }
 
-/** The stage and line taglines the site's Solutions menu uses. */
-export const STAGE_TAGLINES: Record<Stage, string> = {
-  Lead: "Pre-sell before it's built",
-  Launch: "Model homes and amenities",
-  List: "Spec homes for sale",
+/**
+ * One line per stage for the deck's lineup slide, from the short versions of
+ * the homepage stage headers (src/components/home/HomePage.tsx). Launch drops
+ * Matterport, which the deck does not show.
+ */
+export const STAGE_LINES: Record<Stage, string> = {
+  Lead: "Photorealistic photographs and video of every plan, before your community is built.",
+  Launch: "The best model home photography and video available to the industry.",
+  List: "Every spec home looking its absolute best, without the coordination and retouching.",
 };
+
+/** The line taglines the site's Solutions menu uses. */
 export const LINE_TAGLINES: Record<Line, string> = {
   Production: "Listing and Premium services",
   Flow: "Video from your still images",
