@@ -125,12 +125,76 @@ export const PLANMATCH_BUILDERS: PlanBuilder[] = [
   },
 ];
 
-// Premium Photography: one tab per set (model home, amenity, lifestyle...).
-// Empty until the photos are encoded into /public/client-showcase; the module
-// stays switched off in src/lib/showcaseModules.ts until then.
-export type PremiumSet = { label: string; stills: Still[] };
+// Premium Photography: Toll Brothers model homes, one tab per region. Picked
+// from the Toll Brothers Dec 15, 2026 meeting site (its curated photos/toll
+// set plus three frames from the Carolinas and Tennessee galleries), encoded
+// at 1600px with a 960px thumb. Labels name the model and city only.
+export type PremiumSet = { label: string; note?: string; stills: Still[] };
 
-export const PREMIUM_SETS: PremiumSet[] = [];
+const TOLL_NOTE = "Model homes photographed for Toll Brothers.";
+
+export const PREMIUM_SETS: PremiumSet[] = [
+  {
+    label: "Texas",
+    note: TOLL_NOTE,
+    stills: [
+      still("premium-texas-01", "Twilight exterior, Vivia model, Austin"),
+      still("premium-texas-02", "Twilight exterior, Heidelberg model, Dallas-Fort Worth"),
+      still("premium-texas-03", "Great room into the kitchen, Florian model, Dallas-Fort Worth"),
+      still("premium-texas-04", "Living room with a view, Vivia model, Austin"),
+      still("premium-texas-05", "Two story living room, Vanquish model, Houston"),
+      still("premium-texas-06", "Dining room, Stelvio model, Houston"),
+      still("premium-texas-07", "Curved staircase, Pampa model, Dallas-Fort Worth"),
+      still("premium-texas-08", "Family room, Caitlin model, Houston"),
+    ],
+  },
+  {
+    label: "Florida",
+    note: TOLL_NOTE,
+    stills: [
+      still("premium-florida-01", "Twilight exterior, Seaglass model, Boca Raton"),
+      still("premium-florida-02", "Twilight exterior, Killian model, Jacksonville"),
+      still("premium-florida-03", "Great room with loft, Seaglass model, Boca Raton"),
+      still("premium-florida-04", "Living room into the kitchen, Killian model, Jacksonville"),
+      still("premium-florida-05", "Two story living and dining, Nautilus model, South Florida"),
+      still("premium-florida-06", "Dining room, Bianca Elite model, Lakewood Ranch"),
+      still("premium-florida-07", "Kitchen and dining, Hutchinson model, North Florida"),
+      still("premium-florida-08", "Living room, Bianca Elite model, Lakewood Ranch"),
+    ],
+  },
+  {
+    label: "Carolinas and Tennessee",
+    note: TOLL_NOTE,
+    stills: [
+      still("premium-carolinas-01", "Twilight exterior, Liora model, Franklin"),
+      still("premium-carolinas-02", "Twilight exterior, Halstead model, Raleigh"),
+      still("premium-carolinas-03", "Two story great room, Kendrick model, Raleigh"),
+      still("premium-carolinas-04", "Living room into the kitchen, Liora model, Franklin"),
+      still("premium-carolinas-05", "Dining room, Halstead model, Raleigh"),
+      still("premium-carolinas-06", "Kitchen, Dilworth model, Raleigh"),
+      still("premium-carolinas-07", "Bedroom, Kendrick model, Raleigh"),
+      still("premium-carolinas-08", "Outdoor living at twilight, Liora model, Franklin"),
+    ],
+  },
+];
+
+// ModelMatch: the vacant and staged pairs from the Toll Brothers Dec 15
+// meeting site, 1920x1080 so the slider halves line up. The staged frames
+// carry the virtual staging disclaimer. Only Perry Homes is named.
+export type StagingPair = { label: string; credit: string; before: string; after: string };
+
+const pair = (name: string, label: string, credit: string): StagingPair => ({
+  label,
+  credit,
+  before: A(`modelmatch-${name}-before.webp`),
+  after: A(`modelmatch-${name}-after.webp`),
+});
+
+export const MODELMATCH_PAIRS: StagingPair[] = [
+  pair("greatroom", "Great room", "Perry Homes, Texas."),
+  pair("living", "Living and kitchen", "DIG sample."),
+  pair("bedroom", "Bedroom", "DIG sample."),
+];
 
 // Moments: the vertical close ups shown on /services/moments (already public).
 export const MOMENTS_STILLS: Still[] = [
