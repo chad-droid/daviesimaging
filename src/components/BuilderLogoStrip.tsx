@@ -90,7 +90,8 @@ function MarqueeRow({
   );
 }
 
-export function BuilderLogoStrip() {
+/** `headline` overrides the editable sitewide headline for one placement. */
+export function BuilderLogoStrip({ headline }: { headline?: string } = {}) {
   const { v, editOverlay } = useEditableSlot("builder-logo-strip", headlineFields);
 
   return (
@@ -112,7 +113,7 @@ export function BuilderLogoStrip() {
       {editOverlay}
 
       <p className="mb-10 text-center text-sm font-semibold uppercase tracking-[0.15em] text-text-muted">
-        {v.headline}
+        {headline ?? v.headline}
       </p>
 
       <MarqueeRow items={row1} direction="left" speed={50} />

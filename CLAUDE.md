@@ -73,6 +73,8 @@ Davies Imaging Group (DIG) rebuilt `daviesimaging.com` from scratch as a Next.js
 - **Footer (12 Nov 2026):** charcoal `#18181A` with `theme-dark`, newsletter form inside the brand column. No Careers, FrameFlow Studio or Premium Video links. Links column has "Try ModelMatch Free" to `/modelmatch-datalibrary`.
 - **Who We Help (`/markets/role`) and its four role pages** were removed in November 2026 at Chad's direction. The URLs redirect to `/about`. Sections below that still describe By Role or persona pages are historical.
 
+- **Testimonial landing pages (8 Dec 2026):** `/sell-specs-faster`, `/sales-team-results`, `/hands-off-shoots` and `/easy-ordering`, one per cold-email audience, all rendered by `src/components/landing/TestimonialLanding.tsx` from `src/data/landingPages.ts` (brief: "Landing Pages - Build Brief 2026-12-05"). No site nav or footer (`CHROMELESS_PREFIXES`), `noindex`, not in the sitemap. Quotes come from `src/data/testimonials.ts` by id. `src/lib/campaign.ts` keeps the four UTM tags on every link, passes them to the trial embed URL and the `/contact` demo request, and fires `video_play`, `trial_form_start`, `trial_form_submit` and `demo_request_submit`. Still waiting on: the 30 second digDesk recording (set `DIGDESK_RECORDING`) and Chad's OK plus hosting for the vertical testimonial clips (`heroClip`). On these pages: no street addresses or community names, reach claim is "30+ markets", staging price is "$25 an image".
+
 ### Do Not Touch
 - `main` is production. Merging deploys to the live public site. Branch and open a PR; Chad merges.
 - Never hardcode the domain. Import `SITE_URL` from `src/lib/seo.ts`.

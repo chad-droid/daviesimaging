@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import posthog from 'posthog-js';
+import { readUtm, withUtm } from '@/lib/campaign';
 
 // Inline ModelMatch trial wizard. Embeds the digDesk trial flow so ad traffic
 // can start the trial without leaving the landing page. Two-way postMessage
@@ -46,9 +47,39 @@ type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
 // Opening the legacy upload fallback is a step, not a conversion.
 const CONVERSION_EVENTS: readonly FunnelEvent[] = ['trial_link_submitted', 'trial_submitted'];
 
-export default function MMTrialEmbed() {
+interface MMTrialEmbedProps {
+  /** Called once when the visitor first clicks into the form. */
+  onStart?: () => void;
+  /** Called once when a trial signup completes. */
+  onSubmit?: () => void;
+}
+
+export default function MMTrialEmbed({ onStart, onSubmit }: MMTrialEmbedProps = {}) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(640);
+  const started = useRef(false);
+  const onStartRef = useRef(onStart);
+  const onSubmitRef = useRef(onSubmit);
+  useEffect(() => {
+    onStartRef.current = onStart;
+    onSubmitRef.current = onSubmit;
+  });
+
+  useEffect(() => {
+    // The iframe renders without a src and gets it here, after mount, so the
+    // page's UTM tags ride along on the embed URL (desk records utm_campaign
+    // against the trial) and the form loads only once.
+    if (ref.current) ref.current.src = withUtm(EMBED_SRC, readUtm());
+    // The form is cross-origin, so the only sign of a first click into it is
+    // the window losing focus to this iframe.
+    function onBlur() {
+      if (started.current || document.activeElement !== ref.current) return;
+      started.current = true;
+      onStartRef.current?.();
+    }
+    window.addEventListener('blur', onBlur);
+    return () => window.removeEventListener('blur', onBlur);
+  }, []);
   const converted = useRef(false);
   const seenSteps = useRef<Set<string>>(new Set());
 
@@ -58,6 +89,7 @@ export default function MMTrialEmbed() {
     function fireConversion() {
       if (converted.current) return;
       converted.current = true;
+      onSubmitRef.current?.();
       const w = window as TrackWindow;
       try {
         if (LINKEDIN_CONVERSION_ID != null) {
@@ -107,7 +139,6 @@ export default function MMTrialEmbed() {
   return (
     <iframe
       ref={ref}
-      src={EMBED_SRC}
       title="Start your free model home trial"
       scrolling="no"
       allow="clipboard-write"
